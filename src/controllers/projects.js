@@ -37,12 +37,12 @@ const showProjectDetailsPage = async (req, res) => {
     const projectId = req.params.projectId;
     const projectDetails = await getProjectDetails(projectId);
     const projectCategories = await getAllCategoriesForProject(projectId);
-    const userId = req.session.user.user_id;
     const title = 'Project Details'
 
     let isVolunteering = false;
 
     if (req.session.user) {
+        const userId = req.session.user.user_id;
         isVolunteering = await checkIfIsVolunteering(projectId, userId)
     };
 

@@ -14,6 +14,7 @@
                         <button class="volunteer-button" type="submit">Volunteer</button>
                     </form>
                     <% } else { %>
+                        <p class="volunteer-status">You are volunteering for <%= project.title %>.</p>
                         <form action="/project/<%= project.project_id %>/volunteer/remove" method="POST">
                             <button class="volunteer-button volunteer-button--cancel" type="submit">Cancel
                                 volunteering</button>

@@ -408,6 +408,7 @@ footer p {
 
 .volunteer-actions form {
   margin: 0;
+  margin-left: auto;
 }
 
 .volunteer-status {
