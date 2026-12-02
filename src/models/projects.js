@@ -140,5 +140,61 @@ const updateProject = async (projectId, organizationId, title, description, loca
     return result.rows[0].project_id;
 };
 
+const addVolunteerToProject = async (projectId, userId) => {
+    const query = `
+        INSERT INTO project_volunteers (
+        project_id,
+        user_id
+        )
+        VALUES ($1, $2)
+        RETURNING *
+    `
 
-export { getAllProjects, getUpcomingProjects, getProjectDetails, getProjectsByOrganizationId, createProject, updateProject };
+    const queryParams = [projectId, userId]
+    const result = await db.query(query, queryParams);
+    return result.rows[0];
+
+}
+
+const removeVolunteerFromProject = async (projectId, userId) => {
+    const query = `
+        DELETE FROM project_volunteers
+        WHERE project_id = $1 AND user_id = $2
+        RETURNING *;
+    `
+
+    const queryParams = [projectId, userId]
+    const result = await db.query(query, queryParams);
+    return result.rows[0];
+}
+
+const getAllProjectsForUser = async (userId) => {
+    const query = `
+        SELECT sp.*
+        FROM project_volunteers AS pv
+        JOIN service_projects AS sp
+            ON sp.project_id = pv.project_id
+        WHERE pv.user_id = $1
+        ORDER BY sp.date;
+    `
+
+    const queryParams = [userId]
+    const result = await db.query(query, queryParams);
+    return result.rows;
+}
+
+const checkIfIsVolunteering = async (projectId, userId) => {
+    const query = `
+        SELECT EXISTS (
+            SELECT 1
+            FROM project_volunteers
+            WHERE project_id = $1 AND user_id = $2
+        ) AS is_volunteering;
+    `
+    const queryParams = [projectId, userId]
+    const result = await db.query(query, queryParams);
+    return result.rows[0].is_volunteering;
+}
+
+
+export { getAllProjects, getUpcomingProjects, getProjectDetails, getProjectsByOrganizationId, createProject, updateProject, addVolunteerToProject, removeVolunteerFromProject, getAllProjectsForUser, checkIfIsVolunteering };

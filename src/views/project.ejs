@@ -6,8 +6,21 @@
         <h2>
             <%= project.title %>
         </h2>
-        <% if (user && user.role_name==='admin' ) { %>
-            <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+
+        <% if (isLoggedIn) { %>
+            <div class="volunteer-actions">
+                <% if (!isVolunteering) { %>
+                    <form action="/project/<%= project.project_id %>/volunteer/add" method="POST">
+                        <button class="volunteer-button" type="submit">Volunteer</button>
+                    </form>
+                    <% } else { %>
+                        <form action="/project/<%= project.project_id %>/volunteer/remove" method="POST">
+                            <button class="volunteer-button volunteer-button--cancel" type="submit">Cancel
+                                volunteering</button>
+                            <input type="hidden" name="returnTo" value="project">
+                        </form>
+                        <% } %>
+            </div>
             <% } %>
                 <p>
                     <strong>Description:</strong>
@@ -21,7 +34,8 @@
                     <strong>Location:</strong>
                     <%= project.location %>
                 </p>
-                <p><strong>Organization:</strong>
+                <p>
+                    <strong>Organization:</strong>
                     <a href="/organization/<%= project.organization_id %>">
                         <%= project.organization_name %>
                     </a>
@@ -35,9 +49,10 @@
                         </a>
                         <% }); %>
                 </div>
-                <% if (user && user.role_name==='admin' ) { %>
-                    <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
-                    <% } %>
 
+                <% if (user && user.role_name==='admin' ) { %>
+                    <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a>
+                    </p>
+                    <% } %>
     </main>
     <%- include('partials/footer') %>

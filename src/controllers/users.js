@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { authenticateUser, createUser, getAllUsers } from '../models/users.js';
+import { getAllProjectsForUser } from '../models/projects.js';
 
 
 const showUserRegistrationForm = async (req, res) => {
@@ -75,8 +76,10 @@ const requireLogin = (req, res, next) => {
 const showDashboard = async (req, res) => {
     const user = req.session.user;
     const title = 'Dashboard';
+    const userId = user.user_id;
+    const userProjects = await getAllProjectsForUser(userId)
 
-    res.render('dashboard', { title, name: user.name, email: user.email });
+    res.render('dashboard', { title, name: user.name, email: user.email, userProjects });
 }
 
 const requireRole = (role) => {

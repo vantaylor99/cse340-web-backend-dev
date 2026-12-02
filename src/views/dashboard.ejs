@@ -14,6 +14,21 @@
                 <p>
                     Username: <%= email %>
                 </p>
+                <h3>Service Projects</h3>
+                <ul class="dashboard-projects">
+                    <% userProjects.forEach(project=> { %>
+                        <li class="dashboard-project">
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+                            <form action="/dashboard/project/<%= project.project_id %>/volunteer/remove" method="POST">
+                                <button class="volunteer-button volunteer-button--cancel" type="submit">Cancel
+                                    volunteering</button>
+                                <input type="hidden" name="returnTo" value="dashboard">
+                            </form>
+                        </li>
+                        <% }); %>
+                </ul>
     </main>
 
     <%- include('partials/footer') %>

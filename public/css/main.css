@@ -396,3 +396,93 @@ footer p {
 .admin-users-table tbody tr:hover {
   background-color: #edf2f7;
 }
+
+/* Project volunteer controls */
+.volunteer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.volunteer-actions form {
+  margin: 0;
+}
+
+.volunteer-status {
+  margin: 0;
+  color: #205636;
+  font-weight: 600;
+}
+
+.volunteer-button {
+  padding: 0.5rem 1rem;
+  min-height: 44px;
+  border: 1px solid #1a365d;
+  border-radius: 6px;
+  background: #1a365d;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.volunteer-button:hover {
+  background: #274c7a;
+  border-color: #274c7a;
+}
+
+.volunteer-button--cancel {
+  background: transparent;
+  border-color: #b8c7d8;
+  color: #1a365d;
+  font-weight: 500;
+}
+
+.volunteer-button--cancel:hover {
+  background: #ebf4ff;
+  border-color: #1a365d;
+}
+
+.volunteer-button:focus-visible {
+  outline: 3px solid #1a365d;
+  outline-offset: 3px;
+}
+
+/* Dashboard project links and cancellation actions */
+.dashboard-projects {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dashboard-project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #dbe4ee;
+}
+
+.dashboard-project > a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-project form {
+  margin: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.dashboard-project .volunteer-button--cancel {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  background: #fff;
+}
+
+.dashboard-project .volunteer-button--cancel:hover {
+  background: #ebf4ff;
+}
